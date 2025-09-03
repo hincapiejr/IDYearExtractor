@@ -1,0 +1,50 @@
+/**
+ * IDYearExtractor.java
+ * 
+ * This program extracts the year from an identification card number.
+ * The ID number must contain exactly 11 digits.
+ * The program will output the first two digits, which represent the year.
+ * 
+ * Example:
+ * Input: 86021912345
+ * Output: 86
+ * 
+ * Author: [Your Name]
+ */
+
+import java.util.Scanner;
+
+public class IDYearExtractor {
+
+    /**
+     * This method extracts the first two digits of an ID number
+     * and returns them as an integer (year).
+     *
+     * @param idNumber A string representing the ID number (11 digits).
+     * @return The first two digits of the ID number as an integer.
+     */
+    public static int extractYear(String idNumber) {
+        // Extract the substring containing the first two digits
+        String yearPart = idNumber.substring(0, 2);
+        
+        // Convert substring to integer
+        return Integer.parseInt(yearPart);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter the 11-digit ID number: ");
+        String idNumber = scanner.nextLine();
+
+        // Validate that the input has exactly 11 digits
+        if (idNumber.length() != 11 || !idNumber.matches("\\d+")) {
+            System.out.println("Invalid input. The ID must have exactly 11 digits.");
+        } else {
+            int year = extractYear(idNumber);
+            System.out.println("Extracted year: " + year);
+        }
+
+        scanner.close();
+    }
+}
